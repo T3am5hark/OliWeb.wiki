@@ -1,1 +1,88 @@
 Welcome to the OliWeb wiki!
+
+# Installing and Running OliWeb
+
+1.  Clone from GitHub ("git clone [url from git page]")
+2.  Go to the ivySox folder ("cd OliWeb/ivySox")
+3.  Build the web server ("make all")
+4.  Run in background mode ("./OliWeb &")
+
+At present, it is recommended that you only invoke OliWeb from the directory in which the binary resides (future planned enhancements will be more flexible on this but today it will cause problems with finding configs, web source, cgi scripts, etc.).
+
+# Troubleshooting
+
+When "make all" is invoked, there are a number of build targets:
+
+1.  OliWeb (the web server executable)
+2.  GetProperty (simple utility for retrieving values for defined properties in URL query strings)
+3.  Install (sets permissions on scripts and utilities to 775 so they can be executed at runtime)
+
+The 3rd step requires necessary permissions.  Depending on your user rights, you may have to build with "sudo make all".  If you want to have less permissive settings on scripts/utilities for whatever reason, you can modify the install target in the Makefile in OliWeb/ivySox to do so.  
+
+# Included Content
+
+There are a handful of web pages, images, and scripts pre-installed in the web and cgi-bin folders.  These are provided for the purposes of illustration and testing only.  A number of the cgi scripts are tied to GPIO sensing/manipulation functions, some of which leverage Gordon's wiringPi utilities which can be found [here](https://projects.drogon.net/raspberry-pi/wiringpi/).
+
+# Customizing Content
+
+For the purposes of maintaining compatibility with the git repository, it's best to leave the "web" and "cgi-bin" directories that are pre-installed alone along with the sample files contained within them.  To customize the content delivered by your web server, it's recommended that you create a new root folder for web content and/or a new folder for cgi scripts.  For example:
+
+`mkdir MyWeb`
+`mkdir MyCgi`
+
+Then change the relevant settings in OliWebConfig.xml (see "Configuration Settings").
+
+# Configuration Settings
+
+Configuration settings can be changed in the file OliWebConfig.xml.  The default settings are shown below.
+
+<?xml version="1.0" encoding="utf-8" ?>
+<OliWebConfig>
+    <ConfigurationSettings>
+        <PortNumber value="8077"></PortNumber>
+        <RootFileDirectory value="web"></RootFileDirectory>
+        <DefaultFileName value="index.html"></DefaultFileName>
+        <FileNotFoundPage value="oops404.html"></FileNotFoundPage>
+        <ScriptDirectory value="cgi-bin"></ScriptDirectory>
+    </ConfigurationSettings>
+</OliWebConfig>
+
+**Port Number** - This sets the port that OliWeb will listen on for inbound requests.  By default it is set to a non-standard HTTP port because many ISPs block port 80 for external access.  You can change this to anything you want (including HTTP-standard port 80).  
+
+**RootFileDirectory** - This enables changing the root directory for content.  At present, this directory must be directly nested under the ivySox directory in order for the server to find its content.  Additional folders can be added under this folder and content accessed via URL (for example, accessing "http://192.168.1.107:8077/MyNestedFolder/SomePage.html" from the browser will cause OliWeb to look in "web/MyNestedFolder" (with default RootFileDirectory settings) for the "SomePage.html" file.
+
+To create your own customized content to be hosted by OliWeb, it is recommended that you create a new directory other than the default "web" directory and configure this setting accordingly.
+
+**DefaultFileName** - Usually you want this to be "index.html" which is the standard behavior when no specific file is included in the url.  But you can change it.  If you want to.
+
+**FileNotFoundPage** - Likewise, whatever content you want displayed for a 404 error can be set here.
+
+**ScriptDirectory** - This determines where OliWeb will look when trying to invoke CGI scripts.  Currently only bash shell scripts are supported for cgi execution (they're invoked in child processes differently than native binaries, but it's on my to-do list to get those working as well).  Binaries can of course be invoked as child processes via shell scripts.  The extension for scripts placed in this directory must be ".cgi" or ".CGI" to tell OliWeb that these should be executed rather than fed back as text to the web server.  See the section on "CGI Scripting" for further usage instructions.
+
+To create your own customized scripts to be hosted by OliWeb, it is recommended that you create a new directory other than the default "cgi-bin" directory and configure this setting accordingly.
+
+# Logging
+
+OliWeb logs all inbound requests in the file "OliWeb.log".  It's fairly verbose in so doing, which has been very helpful for development and debugging purposes.  In the future we may offer log level configuration to make this a little leaner (or absent) for those who don't want to keep piling up logging data.
+
+This file is appended with each run of OliWeb so the previous contents are retained.  There is no cleanup or archival process at present, so you may have to periodically delete the logs if they get too big.  
+
+# HTTP Compliance
+
+No claims are made about the conformity of OliWeb to the HTTP/1.1 (or any other) standard.  It is by design very simple and supports the minimum subset of the HTTP protocol such that it is able to service GET requests successfully to all tested browsers.
+
+It has been tested and found to work (at one point or another) with IE9, Safari (iPhone/iOS 6.x), Safari (OSX), Safari (iPad/iOS 6.x), Mozilla Firefox (22.0), and Google Chrome.  Given the minimalist approach to HTTP compliance, it is possible (likely even?) that some of the snootier HTTP clients may complain or render content incorrectly.  If you find this to be the case, drop me a note or file a bug and I'll try to add whatever minimal/incremental gestures of HTTP standards compliance required to pacify your picky, picky browser. (I didn't have response headers at all in the early version because Safari and IE don't seem to give a hoot... Firefox however is sort of uptight about not getting reassurance that everything went swimmingly in the course of servicing its request and, in the absence of same, does the browser equivalent of wetting itself (squirts out HTML pages that are obviously HTML pages as plain text)).  
+
+## Specific Details on HTTP Response Compliance
+
+So, specifically, OliWeb includes HTTP response header information for only the following things: 
+
+1. Status line for success (i.e. "HTTP/1.1 200 OK")
+2. Status line for FNF (i.e. "HTTP/1.1 404 Not Found")
+3. "Connection: close" header which is allegedly required by the standard and which could cause client-side confusion if not explicitly stated.
+4. A blank line following response headers as per the standard
+5. "\r\n" for line ends because the standard specifically decrees it
+
+That's it.  If your client needs OliWeb to tell it what time it is, or when the requested content was last modified, or what the content MIME type is, or what your IP was when you requested the content, or where you pointed your URL when requesting the content, or any of that other stuff that is suggested for inclusion with varying degrees of import by the standard, you're out of luck.  If you absolutely need some specific piece of header metadata to make your application work, drop me a line and I'll do what I can. 
+
+
