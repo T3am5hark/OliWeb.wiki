@@ -9,6 +9,10 @@ Welcome to the OliWeb wiki!
 
 At present, it is recommended that you only invoke OliWeb from the directory in which the binary resides (future planned enhancements will be more flexible on this but today it will cause problems with finding configs, web source, cgi scripts, etc.).
 
+OliWeb is written in C++.  In order to make it, you will need to have g++ available.
+
+By default, OliWeb listens on port 8077.  In order to access it from your browser or HTTP client, use the URL "http://[myPiIpAddress]:8077", where [myPiIpAddress] is your pi's IP address (e.g. "192.168.1.107").
+
 # Troubleshooting
 
 When "make all" is invoked, there are a number of build targets:
@@ -21,7 +25,9 @@ The 3rd step requires necessary permissions.  Depending on your user rights, you
 
 # Included Content
 
-There are a handful of web pages, images, and scripts pre-installed in the web and cgi-bin folders.  These are provided for the purposes of illustration and testing only.  A number of the cgi scripts are tied to GPIO sensing/manipulation functions, some of which leverage Gordon's wiringPi utilities which can be found [here](https://projects.drogon.net/raspberry-pi/wiringpi/).
+There are a handful of web pages, images, and scripts pre-installed in the "web" and "cgi-bin" folders.  These are provided for the purposes of illustration and testing only.  A number of the cgi scripts are tied to GPIO sensing/manipulation functions, some of which leverage Gordon's wiringPi utilities which can be found [here](https://projects.drogon.net/raspberry-pi/wiringpi/).  However, neither compilation nor execution of OliWeb have any direct dependency on wiringPi... this is purely optional and not included in the OliWeb distribution.
+
+An additional command-line utility is included which enables easy extraction of property values from a URL query string.  Use of this utility to extract parameter values from the string within a BASH script is illustrated in the "test.cgi" script included in cgi-bin.
 
 # Customizing Content
 
@@ -60,6 +66,20 @@ To create your own customized content to be hosted by OliWeb, it is recommended 
 **ScriptDirectory** - This determines where OliWeb will look when trying to invoke CGI scripts.  Currently only bash shell scripts are supported for cgi execution (they're invoked in child processes differently than native binaries, but it's on my to-do list to get those working as well).  Binaries can of course be invoked as child processes via shell scripts.  The extension for scripts placed in this directory must be ".cgi" or ".CGI" to tell OliWeb that these should be executed rather than fed back as text to the web server.  See the section on "CGI Scripting" for further usage instructions.
 
 To create your own customized scripts to be hosted by OliWeb, it is recommended that you create a new directory other than the default "cgi-bin" directory and configure this setting accordingly.
+
+# CGI Scripting
+
+OliWeb includes a mechanism for invoking shell scripts via URL in order to enable implementation of web services and parsing of simple input forms.  Any URL consisting of a filename with a ".cgi" or ".CGI" extension will cause OliWeb to look in the scripting directory (including nested relative-path folders if included in the URL) and execute the script (rather than serving it up as text content to the browser).
+
+The URL query string is passed in to the executing program by means of the environment variable "QUERY_STRING" which is approaching compliance with established CGI standards.  It is up to the invoked process to parse the query string to retrieve and arguments or properties contained in the URL.  For convenience, a command-line executable program called "GetProperty" is included in the "util" folder.
+
+The GetProperty program can be used as follows to extract the value for a named variable from the passed in $QUERY_STRING:
+
+`PARAMETER1="$(util/GetProperty parameter1 $QUERY_STRING)"`
+
+If for instance the requested url was "http://[myPiIp]/myScript.cgi?parameter1=dry&parameter2=toast&piIsRoughly=3.14159", placing the above line of code into "myScript.cgi" would result in a value of "dry" being placed in the local environment variable "Parameter1" which you can then use to work wonders.  Example "test.cgi" in the cgi-bin directory illustrates parameter extraction in this fashion.  If you're a SED wizard or a Python person or what have you and would rather go that route for parsing arguments, go nuts.
+
+OliWeb pulls the contents of standard out from the invoked CGI process and serves that up to the client, enabling dynamic content generation.  Whatever goes to standard out is what will show up in the browser (whether formatted as HTML or as plain text or what have you).
 
 # Logging
 
