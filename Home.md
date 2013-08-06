@@ -42,8 +42,8 @@ Then change the relevant settings in OliWebConfig.xml (see "Configuration Settin
 
 Configuration settings can be changed in the file OliWebConfig.xml.  The default settings are shown below.
 
-`<?xml version="1.0" encoding="utf-8" ?><br>
-<OliWebConfig><br>
+`<?xml version="1.0" encoding="utf-8" ?>
+<OliWebConfig>
     <ConfigurationSettings>
         <PortNumber value="8077"></PortNumber>
         <RootFileDirectory value="web"></RootFileDirectory>
