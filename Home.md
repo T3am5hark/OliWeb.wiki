@@ -42,8 +42,8 @@ Then change the relevant settings in OliWebConfig.xml (see "Configuration Settin
 
 Configuration settings can be changed in the file OliWebConfig.xml.  The default settings are shown below.
 
-<?xml version="1.0" encoding="utf-8" ?>
-<OliWebConfig>
+`<?xml version="1.0" encoding="utf-8" ?><br>
+<OliWebConfig><br>
     <ConfigurationSettings>
         <PortNumber value="8077"></PortNumber>
         <RootFileDirectory value="web"></RootFileDirectory>
@@ -51,7 +51,7 @@ Configuration settings can be changed in the file OliWebConfig.xml.  The default
         <FileNotFoundPage value="oops404.html"></FileNotFoundPage>
         <ScriptDirectory value="cgi-bin"></ScriptDirectory>
     </ConfigurationSettings>
-</OliWebConfig>
+</OliWebConfig>`
 
 **Port Number** - This sets the port that OliWeb will listen on for inbound requests.  By default it is set to a non-standard HTTP port because many ISPs block port 80 for external access.  You can change this to anything you want (including HTTP-standard port 80).  
 
