@@ -1,5 +1,36 @@
 Welcome to the OliWeb wiki!
 
+# What is OliWeb?
+
+OliWeb is designed to be an ultra-lightweight web server to act as a means of controlling projects on a Raspberry Pi remotely.  When I say "ultra-lightweight", I mean so thin you can see through it.  It's basically a socket listener with a minimal file server and basic CGI-invocation mechanism for calling whatever functionality you wish with arguments via REST-compliant URLs.  It makes the absolute minimum passable attempt at HTTP/1.1 standard compliance to be able to convince all tested browsers to render delivered content correctly (which, to date, includes IE9, Firefox, Safari for OSX, Safari for iOS, and Chrome for OSX and Windows). 
+
+## What is OliWeb good for?
+
+If you are looking for an ultra-lightweight web front-end to enable you to create web interfaces to your Raspberry Pi that
+
+* is simple to install and run
+* requires minimal system resources
+* is fast and responsive
+* provides a trivially simple content management scheme 
+* provides a trivially simple interface for invoking functionality and passing arguments on the Pi (REST services)
+* can be used to easily integrate functionality on your pi with any browser or HTTP client
+
+then OliWeb may be a good solution for you.
+
+## What is OliWeb not good for?
+
+If you are looking for a server that
+
+* is guaranteed 100% HTTP protocol-compliant
+* supports POST or SOAP interfaces
+* is designed for hosting integrated content management software
+* will host your eCommerce site, blog, Wordpress, what have you
+* security?
+
+then there are lots of great options out there for you like nginx, Apache, and LightPd.  OliWeb isn't meant to compete with these fine offerings 
+
+
+
 # Installing and Running OliWeb
 
 1.  Clone from GitHub ("git clone [url from git page]")
