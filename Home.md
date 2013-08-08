@@ -102,15 +102,21 @@ To create your own customized scripts to be hosted by OliWeb, it is recommended 
 
 OliWeb includes a mechanism for invoking shell scripts via URL in order to enable implementation of web services and parsing of simple input forms.  Any URL consisting of a filename with a ".cgi" or ".CGI" extension will cause OliWeb to look in the scripting directory (including nested relative-path folders if included in the URL) and execute the script (rather than serving it up as text content to the browser).
 
-The URL query string is passed in to the executing program by means of the environment variable "QUERY_STRING" which is approaching compliance with established CGI standards.  It is up to the invoked process to parse the query string to retrieve and arguments or properties contained in the URL.  For convenience, a command-line executable program called "GetProperty" is included in the "util" folder.
+## Query String Parsing
+
+The URL query string is passed in to the executing program by means of the environment variable "QUERY_STRING" which is compliant with established CGI/1.1 practice.  It is up to the invoked process to parse the query string to retrieve any arguments or properties contained in the URL.  For convenience, a command-line executable program called "GetProperty" is included in the "util" folder.
 
 The GetProperty program can be used as follows to extract the value for a named variable from the passed in $QUERY_STRING:
 
 `PARAMETER1="$(util/GetProperty parameter1 $QUERY_STRING)"`
 
-If for instance the requested url was "http://[myPiIp]/myScript.cgi?parameter1=dry&parameter2=toast&piIsRoughly=3.14159", placing the above line of code into "myScript.cgi" would result in a value of "dry" being placed in the local environment variable "Parameter1" which you can then use to work wonders.  Example "test.cgi" in the cgi-bin directory illustrates parameter extraction in this fashion.  If you're a SED wizard or a Python person or what have you and would rather go that route for parsing arguments, go nuts.
+If for instance the requested url was "http://[myPiIp]/myScript.cgi?parameter1=dry&parameter2=white&parameter3=toast&piIsRoughly=3.14159", placing the above line of code into "myScript.cgi" would result in a value of "dry" being placed in the local environment variable "Parameter1" which you can then use to work wonders.  Example "test.cgi" in the cgi-bin directory illustrates parameter extraction in this fashion.  If you're a SED wizard or a Python person or what have you and would rather go that route for parsing arguments, go nuts.
 
 OliWeb pulls the contents of standard out from the invoked CGI process and serves that up to the client, enabling dynamic content generation.  Whatever goes to standard out is what will show up in the browser (whether formatted as HTML or as plain text or what have you).
+
+## Additional CGI MetaVariables
+
+If there are additional CGI-compliant metaVariables that you need for your project, drop me a line (or file an issue on git) and I'll take a look at adding them.
 
 # Logging
 
