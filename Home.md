@@ -25,6 +25,7 @@ If you are looking for a server that
 * supports POST or SOAP interfaces
 * is designed for hosting integrated content management software
 * will host your eCommerce site, blog, Wordpress, what have you
+* you want to do ASP, J2EE, PHP, FastCgi, or other such fancy things
 * security?
 
 then there are lots of great options out there for you like nginx, Apache, and LightPd.  OliWeb isn't meant to compete with any of these fine offerings but rather to sit to well to the left of them on the continuum spanning utmost simplicity and minimal footprint through full-featured functionality, multi-faceted standards compliance, and robustness.
