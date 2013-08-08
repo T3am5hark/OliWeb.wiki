@@ -140,6 +140,6 @@ So, specifically, OliWeb includes HTTP response header information for only the 
 4. A blank line following response headers as per the standard
 5. "\r\n" for line ends because the standard specifically decrees it
 
-That's it.  If your client needs OliWeb to tell it what time it is, or when the requested content was last modified, or what the content MIME type is, or what your IP was when you requested the content, or where you pointed your URL when requesting the content, or any of that other stuff that is suggested for inclusion with varying degrees of import by the standard, you're out of luck.  If you absolutely need some specific piece of header metadata to make your application work, drop me a line and I'll do what I can. 
+That's it.  If your client app needs OliWeb to tell it what time it is, or when the requested content was last modified, or what the content MIME type is, or what your IP was when you requested the content, or where you pointed your URL when requesting the content, or where you left your keys, you're out of luck.  If you absolutely need some specific piece of HTTP/1.1 header metadata populated to make your application work, drop me a line and I'll be happy to take a look.
 
 
