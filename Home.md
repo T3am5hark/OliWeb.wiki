@@ -142,4 +142,18 @@ So, specifically, OliWeb includes HTTP response header information for only the 
 
 That's it.  If your client app needs OliWeb to tell it what time it is, or when the requested content was last modified, or what the content MIME type is, or what your IP was when you requested the content, or where you pointed your URL when requesting the content, or where you left your keys, you're out of luck.  If you absolutely need some specific piece of HTTP/1.1 header metadata populated to make your application work, drop me a line and I'll be happy to take a look.
 
+#IvySox
+
+IvySox is the socket listener and connection management object that hides all the icky c-language socket programming stuff and provides the network magic for OliWeb.  If you're interested in using it for general-purpose network programming applications, you just need IvySox.h and IvySox.cpp.  
+
+I've included a very simple example program called "HelloSocket" in the distribution to illustrate how to use it.  One you make the program, just run
+
+`./HelloSocket`
+
+to run on the default port # of 8077.  If you want to change the port, it's the first and only argument to the program:
+
+`./HelloSocket [portnumber]`
+
+
+
 
