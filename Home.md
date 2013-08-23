@@ -14,6 +14,7 @@ If you are looking for an ultra-lightweight web front-end to enable you to creat
 * provides a trivially simple content management scheme 
 * provides a trivially simple interface for invoking functionality and passing arguments on the Pi (REST services)
 * can be used to easily integrate functionality on your pi with any browser or HTTP client
+* Supports PHP? (experimental!)
 
 then OliWeb may be a good solution for you.
 
@@ -22,7 +23,7 @@ then OliWeb may be a good solution for you.
 If you are looking for a server that
 
 * is guaranteed 100% HTTP protocol-compliant
-* supports POST or SOAP interfaces
+* supports HTTP POST or SOAP interfaces**
 * is designed for hosting integrated content management software
 * will host your eCommerce site, blog, Wordpress, what have you
 * you want to do ASP, J2EE, PHP*, FastCgi, or other such fancy things
@@ -30,7 +31,9 @@ If you are looking for a server that
 
 then there are lots of great options out there for you like nginx, Apache, and LightPd.  OliWeb isn't meant to compete with any of these fine offerings but rather to sit to well to the left of them on the continuum spanning utmost simplicity and minimal footprint through full-featured functionality, multi-faceted standards compliance, and robustness.
 
-*Okay I lied.  OliWeb now supports PHP scripting via php-cli.  See the newly-added section on PHP scripting below for further details.
+* Okay I lied.  OliWeb now supports PHP scripting via php-cli.  See the section on PHP scripting below for further details.
+
+** I'm waffling on this one too... I've got some projects that really need POST to work and it doesn't look like it will be too difficult to implement. 
 
 # Installing and Running OliWeb
 
