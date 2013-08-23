@@ -25,11 +25,12 @@ If you are looking for a server that
 * supports POST or SOAP interfaces
 * is designed for hosting integrated content management software
 * will host your eCommerce site, blog, Wordpress, what have you
-* you want to do ASP, J2EE, PHP, FastCgi, or other such fancy things
+* you want to do ASP, J2EE, PHP*, FastCgi, or other such fancy things
 * security?
 
 then there are lots of great options out there for you like nginx, Apache, and LightPd.  OliWeb isn't meant to compete with any of these fine offerings but rather to sit to well to the left of them on the continuum spanning utmost simplicity and minimal footprint through full-featured functionality, multi-faceted standards compliance, and robustness.
 
+*Okay I lied.  OliWeb now supports PHP scripting via php-cli.  See the newly-added section on PHP scripting below for further details.
 
 # Installing and Running OliWeb
 
@@ -96,6 +97,8 @@ To create your own customized content to be hosted by OliWeb, it is recommended 
 
 **ScriptDirectory** - This determines where OliWeb will look when trying to invoke CGI scripts.  Currently only bash shell scripts are supported for cgi execution (they're invoked in child processes differently than native binaries, but it's on my to-do list to get those working as well).  Binaries can of course be invoked as child processes via shell scripts.  The extension for scripts placed in this directory must be ".cgi" or ".CGI" to tell OliWeb that these should be executed rather than fed back as text to the web server.  See the section on "CGI Scripting" for further usage instructions.
 
+**LogFile** - By default, OliWeb.log in executing directory.  You can redirect this anywhere you please.  If you want to turn web logging off, configure logs to /dev/null.
+
 To create your own customized scripts to be hosted by OliWeb, it is recommended that you create a new directory other than the default "cgi-bin" directory and configure this setting accordingly.
 
 # CGI Scripting
@@ -117,6 +120,18 @@ OliWeb pulls the contents of standard out from the invoked CGI process and serve
 ## Additional CGI MetaVariables
 
 If there are additional CGI-compliant metaVariables that you need for your project, drop me a line (or file an issue on git) and I'll take a look at adding them.
+
+# PHP Scripting (New!)
+
+OliWeb now supports PHP scripting (in alpha - still brand new - has not been extensively tested).  To use PHP, you need to have a command-line PHP parser installed in /usr/bin/php.  
+
+[code]
+sudo apt-get install php5-cli
+[/code]
+
+Any URL containing a requested file with '.php' or '.PHP' extension will be treated as PHP and the script results sent back as the HTTP response.  
+
+Please let us know if you have any issues in using PHP scripting - it is brand new and has not been heavily tested as of yet.
 
 # Logging
 
@@ -153,7 +168,6 @@ I've included a very simple example program called "HelloSocket" in the distribu
 to run on the default port # of 8077.  If you want to change the port, it's the first and only argument to the program:
 
 `./HelloSocket [portnumber]`
-
 
 
 
