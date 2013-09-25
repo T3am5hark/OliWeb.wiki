@@ -33,7 +33,7 @@ then there are lots of great options out there for you like nginx, Apache, and L
 
 ** Okay I lied.  OliWeb now supports PHP scripting via php-cli.  See the section on PHP scripting below for further details.
 
-*** I'm waffling on this one too... I've got some projects that really need POST to work and it doesn't look like it will be too difficult to implement. 
+*** Another lie.  OliWeb now supports HTTP POST as well.
 
 # Installing and Running OliWeb
 
@@ -119,6 +119,10 @@ The GetProperty program can be used as follows to extract the value for a named 
 If for instance the requested url was "http://[myPiIp]/myScript.cgi?parameter1=dry&parameter2=white&parameter3=toast&piIsRoughly=3.14159", placing the above line of code into "myScript.cgi" would result in a value of "dry" being placed in the local environment variable "Parameter1" which you can then use to work wonders.  Example "test.cgi" in the cgi-bin directory illustrates parameter extraction in this fashion.  If you're a SED wizard or a Python person or what have you and would rather go that route for parsing arguments, go nuts.
 
 OliWeb pulls the contents of standard out from the invoked CGI process and serves that up to the client, enabling dynamic content generation.  Whatever goes to standard out is what will show up in the browser (whether formatted as HTML or as plain text or what have you).
+
+## HTTP POST (Request BODY parsing)
+
+OliWeb now supports HTTP POST operations as well, and passes the request body along to the handling CGI script.  When doing form POST operations for example, the body is formatted in a manner consistent with the QUERY_STRING for GET operations, so the parsing utility described in the previous section can be used in the same manner to pull information out of the request body.
 
 ## Additional CGI MetaVariables
 
