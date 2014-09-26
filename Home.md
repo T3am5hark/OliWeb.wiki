@@ -35,13 +35,13 @@ then there are lots of great options out there for you like nginx, Apache, and L
 
 ** Okay I lied.  OliWeb now supports PHP scripting via php-cli.  See the section on PHP scripting below for further details.
 
-*** Another lie.  OliWeb now supports HTTP POST as well.
+*** Another lie.  OliWeb now supports HTTP POST as well, but probably still has a few quirks.
 
 # Installing and Running OliWeb
 
 1.  Clone from GitHub ("git clone [url from git page]")
 2.  Go to the ivySox folder ("cd OliWeb/ivySox")
-3.  Build the web server ("make all")
+3.  Build the web server ("sudo make all")*
 4.  Run in background mode ("./OliWeb &")
 
 At present, it is recommended that you only invoke OliWeb from the directory in which the binary resides (future planned enhancements will be more flexible on this but today it will cause problems with finding configs, web source, cgi scripts, etc.).
@@ -49,6 +49,8 @@ At present, it is recommended that you only invoke OliWeb from the directory in 
 OliWeb is written in C++.  In order to make it, you will need to have g++ available.
 
 By default, OliWeb listens on port 8077.  In order to access it from your browser or HTTP client, use the URL "http://[myPiIpAddress]:8077", where [myPiIpAddress] is your pi's IP address (e.g. "192.168.1.107").
+
+* It's recommended to make with sudo since some of the install directives may bomb on you without superuser rights.
 
 # Troubleshooting
 
@@ -109,6 +111,18 @@ To create your own customized scripts to be hosted by OliWeb, it is recommended 
 # CGI Scripting
 
 OliWeb includes a mechanism for invoking shell scripts via URL in order to enable implementation of web services and parsing of simple input forms.  Any URL consisting of a filename with a ".cgi" or ".CGI" extension will cause OliWeb to look in the scripting directory (including nested relative-path folders if included in the URL) and execute the script (rather than serving it up as text content to the browser).
+
+## CGI scripting and relative paths
+
+All scripts executed by OliWeb will execute from the path in which OliWeb was invoked (nominally, the ivySox directory).  Therefore, if calling other utilities, they need to be either globally path-accessible (such as in usr/local/bin), or invoked with path relative to the OliWeb invocation directory (nominally ivySox).  If you want to execute one CGI script (invoked_script.cgi) from another (invoker.cgi), for instance, your invoker script would need to call as follows:
+
+_cgi-bin/invoked_script.cgi_
+
+The "ivySox/util" directory is provided as a place to put helper scripts or programs that are not globally-pathed that you want to invoke from within a CGI script.  For example, you may have a utility (MyUtility) that you want to call from within a CGI script.  You would invoke this as
+
+_util/MyUtility_
+
+Many of the included scripts in cgi-bin illustrate how to work with relative paths from OliWeb-invoked scripts.
 
 ## Query String Parsing
 
@@ -177,6 +191,5 @@ I've included a very simple example program called "HelloSocket" in the distribu
 to run on the default port # of 8077.  If you want to change the port, it's the first and only argument to the program:
 
 `./HelloSocket [portnumber]`
-
 
 
