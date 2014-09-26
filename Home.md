@@ -20,12 +20,16 @@ If you are looking for an ultra-lightweight web front-end to enable you to creat
 
 then OliWeb may be a good solution for you.
 
+### How lean is lean?
+
+In testing, OliWeb has run for months at a time with a memory footprint of under 5MB (RES).  OliWeb spins up separate handlers for each inbound request, so memory consumption will increase under load (based on concurrent request count).  When hit with 400 simultaneous requests in scripted load testing the footprint stayed below 10MB (RES).  CPU consumption under heavy load testing did not exceed 5% (testing was from a remote server - higher network bandwidth will enable higher throughput and hence higher CPU utilization, so YMMV).  
+
 ## What is OliWeb not good for?
 
 If you are looking for a server that
 
 * is guaranteed 100% HTTP protocol-compliant
-* supports HTTP POST or SOAP interfaces***
+* Does HTTP POST operations***
 * is designed for hosting integrated content management software
 * will host your eCommerce site, blog, Wordpress, what have you
 * you want to do ASP, J2EE, PHP**, FastCgi, or other such fancy things
@@ -35,7 +39,7 @@ then there are lots of great options out there for you like nginx, Apache, and L
 
 ** Okay I lied.  OliWeb now supports PHP scripting via php-cli.  See the section on PHP scripting below for further details.
 
-*** Another lie.  OliWeb now supports HTTP POST as well, but probably still has a few quirks.
+*** Another lie.  OliWeb now supports HTTP POST as well, but probably still has a few quirks.  There are some included examples using simple forms with POST.  Looking for testers / feedback.
 
 # Installing and Running OliWeb
 
@@ -191,5 +195,4 @@ I've included a very simple example program called "HelloSocket" in the distribu
 to run on the default port # of 8077.  If you want to change the port, it's the first and only argument to the program:
 
 `./HelloSocket [portnumber]`
-
 
