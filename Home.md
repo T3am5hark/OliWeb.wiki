@@ -2,9 +2,11 @@ Welcome to the OliWeb wiki!
 
 # What is OliWeb?
 
-OliWeb is designed to be an ultra-lightweight web server to act as a means of controlling projects on a Raspberry Pi remotely.  When I say "ultra-lightweight", I mean so thin you can see through it.  It's basically a socket listener with a minimal file server and basic CGI-invocation mechanism for calling whatever functionality you wish with arguments via REST-compliant URLs.  It makes the absolute minimum passable attempt at HTTP/1.1 standard compliance to be able to convince all tested browsers to render delivered content correctly (which, to date, includes IE9, Firefox, Safari for OSX, Safari for iOS, and Chrome for OSX and Windows). 
+OliWeb is designed to be an ultra-lightweight web server to act as a means of controlling projects on a Raspberry Pi remotely.  When I say "ultra-lightweight", I mean so thin you can see through it.  It's basically a socket listener with a minimal file server and basic CGI-invocation mechanism for calling whatever functionality you wish with arguments via URLs.  It makes the absolute minimum passable attempt at HTTP/1.1 standard compliance to be able to convince all tested browsers to render delivered content correctly (which, to date, includes IE9, Firefox, Safari for OSX, Safari for iOS, and Chrome for OSX and Windows). 
 
 OliWeb has also been tested on Intel-based linux platforms (Ubuntu 12.10 / 64-bit VM running on MacBook Pro).    
+
+OliWeb ships with a number of utilities, scripts, and integrated examples that interact with GPIO pins to enable you to control your projects from your favorite browser.  See the "bells and whistles" section below for further details.
 
 ## What is OliWeb good for?
 
@@ -196,3 +198,12 @@ to run on the default port # of 8077.  If you want to change the port, it's the 
 
 `./HelloSocket [portnumber]`
 
+#Bells and Whistles
+
+The OliWeb distribution ships with a number of utilities for controlling GPIO pins, as well as shell scripts and examples (accessible via the OliWeb default home page) for how to use them.  
+
+* gpioReadWrite - A simple utility for toggling pins (write mode) or polling pin status (read mode)
+* gpio_pwm - A utility that creates a pulse train on a GPIO pin for driving servo motors (or what have you)
+* Built-in web cam functionality (requires installation of fswebcam) - Use OliWeb to take and view snapshots from any USB webcam remotely
+
+Usage documentation to follow.
