@@ -198,6 +198,12 @@ to run on the default port # of 8077.  If you want to change the port, it's the 
 
 `./HelloSocket [portnumber]`
 
+You can then use your browser to access the socket listener with
+
+'http://[myPiIp]:[portnumber]'
+
+which will echo back the contents of the HTML GET request back to the browser.
+
 #Bells and Whistles
 
 The OliWeb distribution ships with a number of utilities for controlling GPIO pins, as well as shell scripts and examples (accessible via the OliWeb default home page) for how to use them.  
