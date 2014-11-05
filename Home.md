@@ -24,7 +24,7 @@ then OliWeb may be a good solution for you.
 
 ### How lean is lean?
 
-In testing, OliWeb has run for months at a time with a memory footprint of under 5MB (RES).  OliWeb spins up separate handlers for each inbound request, so memory consumption will increase under load (based on concurrent request count).  When hit with 400 simultaneous requests in scripted load testing the footprint stayed below 10MB (RES).  CPU consumption under heavy load testing did not exceed 5% (testing was from a remote server - higher network bandwidth will enable higher throughput and hence higher CPU utilization, so YMMV).  
+In testing, OliWeb has run for months at a time with a memory footprint of under 1.8MB (1.8MB RES, 1.2MB SHR).  OliWeb spins up separate handlers for each inbound request, so memory consumption will increase under load (based on concurrent request count).  When hit with 400 simultaneous requests in scripted load testing the footprint stayed below 5MB (RES).  CPU consumption under heavy load testing did not exceed 5% (testing was from a remote server - higher network bandwidth will enable higher throughput and hence higher CPU utilization, so YMMV).  
 
 ## What is OliWeb not good for?
 
