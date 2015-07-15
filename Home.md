@@ -4,9 +4,19 @@ Welcome to the OliWeb wiki!
 
 OliWeb is designed to be an ultra-lightweight web server to act as a means of controlling projects on a Raspberry Pi remotely.  When I say "ultra-lightweight", I mean so thin you can see through it.  It's basically a socket listener with a minimal file server and basic CGI-invocation mechanism for calling whatever functionality you wish with arguments via URLs.  It makes the absolute minimum passable attempt at HTTP/1.1 standard compliance to be able to convince all tested browsers to render delivered content correctly (which, to date, includes IE9, Firefox, Safari for OSX, Safari for iOS, and Chrome for OSX and Windows). 
 
-OliWeb has also been tested on Intel-based linux platforms (Ubuntu 12.10 / 64-bit VM running on MacBook Pro).    
-
 OliWeb ships with a number of utilities, scripts, and integrated examples that interact with GPIO pins to enable you to control your projects from your favorite browser.  See the "bells and whistles" section below for further details.
+
+## What platforms are supported?
+
+OliWeb has been tested on several linux variants running on Raspberry pi including Raspbian and TinyCore Linux.
+
+OliWeb has also been tested on Intel-based linux platforms (Ubuntu 12.10 / 64-bit VM running on MacBook Pro). 
+
+**Update: Now works with BSD / OS-X as well after fixing some goofy socket code.**
+
+## What platforms are not supported?
+
+Android, iOs, Windows, EtchaSketch
 
 ## What is OliWeb good for?
 
@@ -31,17 +41,12 @@ In testing, OliWeb has run for months at a time with a memory footprint of under
 If you are looking for a server that
 
 * is guaranteed 100% HTTP protocol-compliant
-* Does HTTP POST operations***
 * is designed for hosting integrated content management software
 * will host your eCommerce site, blog, Wordpress, what have you
-* you want to do ASP, J2EE, PHP**, FastCgi, or other such fancy things
+* you want to do ASP, J2EE, FastCgi, or other such fancy things
 * security?
 
-then there are lots of great options out there for you like nginx, Apache, and LightPd.  OliWeb isn't meant to compete with any of these fine offerings but rather to sit to well to the left of them on the continuum spanning utmost simplicity and minimal footprint through full-featured functionality, multi-faceted standards compliance, and robustness.
-
-** Okay I lied.  OliWeb now supports PHP scripting via php-cli.  See the section on PHP scripting below for further details.
-
-*** Another lie.  OliWeb now supports HTTP POST as well, but probably still has a few quirks.  There are some included examples using simple forms with POST.  Looking for testers / feedback.
+then there are lots of great options out there for you like nginx, Apache, and LightPd.  OliWeb isn't meant to compete with any of these fine offerings but rather to sit to well to the left of them on the continuum spanning utmost simplicity and minimal footprint through full-featured functionality, full protocol standards compliance, and robustness.
 
 # Installing and Running OliWeb
 
