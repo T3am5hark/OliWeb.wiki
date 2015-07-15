@@ -214,7 +214,7 @@ which will echo back the contents of the HTML GET request back to the browser.
 The OliWeb distribution ships with a number of utilities for controlling GPIO pins, as well as shell scripts and examples (accessible via the OliWeb default home page) for how to use them.  
 
 * gpioReadWrite - A simple utility for toggling pins (write mode) or polling pin status (read mode)
-* gpio_pwm - A utility that creates a pulse train on a GPIO pin for driving servo motors (or what have you)
+* gpio_pwm - A command-line utility that creates a PWM signal on a GPIO pin for driving servo motors (or what have you)
 * Built-in web cam functionality (requires installation of fswebcam) - Use OliWeb to take and view snapshots from any USB webcam remotely
 * NEW: HTML templates and scripts to leverage raspistill for the pi camera module
 
