@@ -65,7 +65,7 @@ By default, OliWeb listens on port 8077.  In order to access it from your browse
 
 ##Auto-run Setup
 
-You only need to perform this setup if you want OliWeb to automatically run on startup.  
+You only need to perform this setup if you want OliWeb to automatically run on startup of your machine.  
 
 There is an included script called "install.sh".  Running "sudo ./install.sh" after building OliWeb will do the following:
 
