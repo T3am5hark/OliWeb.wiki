@@ -63,6 +63,19 @@ By default, OliWeb listens on port 8077.  In order to access it from your browse
 
 * It's recommended to make with sudo since some of the install directives may bomb on you without superuser rights.
 
+##Auto-run Setup
+
+You only need to perform this setup if you want OliWeb to automatically run on startup.  
+
+There is an included script called "install.sh".  Running "sudo ./install.sh" after building OliWeb will do the following:
+
+1.  Copy the latest binary to /usr/local/bin
+2.  Copy the local config file (OliWebConfig.xml) if one does not already exist in /usr/local/bin
+3.  Copy a startup script out to /etc/init.d location
+4.  Will notify the system that there is a new startup script
+
+When this is done, OliWeb will automatically run on boot.  You will need to modify the config file (/usr/local/bin/OliWebConfig.xml) to reflect the absolute paths of the web, util, and cgi-bin directories.
+
 # Troubleshooting
 
 When "make all" is invoked, there are a number of build targets:
