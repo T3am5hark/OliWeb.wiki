@@ -230,6 +230,6 @@ The OliWeb distribution ships with a number of utilities for controlling GPIO pi
 * gpio_pwm - A command-line utility that creates a PWM signal on a GPIO pin for driving servo motors (or what have you)
 * Built-in web cam functionality (requires installation of fswebcam) - Use OliWeb to take and view snapshots from any USB webcam remotely
 * NEW: HTML templates and scripts to leverage raspistill for the pi camera module
-* NEW: Built-in GPS Tracker.  Location tracking page uses JavaScript/jQuery in conjunction with mobile GPS to track your location (as long as web page is open).  
+* NEW: Built-in GPS Tracker.  Location tracking page uses JavaScript/jQuery in conjunction with mobile GPS to track your location (as long as web page is open).  Web console will display location tracking data on Google maps.
 
 Usage documentation to follow.
