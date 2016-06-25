@@ -2,7 +2,9 @@ Welcome to the OliWeb wiki!
 
 # What is OliWeb?
 
-OliWeb is designed to be an ultra-lightweight web server to act as a means of controlling projects on a Raspberry Pi remotely.  When I say "ultra-lightweight", I mean so thin you can see through it.  It's basically a socket listener with a minimal file server and basic CGI-invocation mechanism for calling whatever functionality you wish with arguments via URLs.  It makes the absolute minimum passable attempt at HTTP/1.1 standard compliance to be able to convince all tested browsers to render delivered content correctly (which, to date, includes IE9, Firefox, Safari for OSX, Safari for iOS, and Chrome for OSX and Windows). 
+OliWeb is designed to be an ultra-lightweight web server to act as a means of controlling or monitoring projects on a Raspberry Pi remotely via a web browser (mobile or otherwise).  It is a very fast, native-code web server with very low memory consumption.  It works on most *NIX systems including Raspbian, Ubuntu, and OS X.  OliWeb's installation is simple by design - you can have it up and running in less than five minutes.  OliWeb has built-in support for Python, PHP, and shell script invocation via a simple CGI mechanism.  Within minutes of installation, your hobby project on the pi can be web-enabled.
+
+OliWeb makes the absolute minimum passable attempt at HTTP/1.1 standard compliance to be able to convince all tested browsers to render delivered content correctly (which, to date, includes IE9, Firefox, Safari for OSX, Safari for iOS, and Chrome for OSX and Windows). 
 
 OliWeb ships with a number of utilities, scripts, and integrated examples that interact with GPIO pins to enable you to control your projects from your favorite browser.  See the "bells and whistles" section below for further details.
 
@@ -28,7 +30,7 @@ If you are looking for an ultra-lightweight web front-end to enable you to creat
 * provides a trivially simple content management scheme 
 * provides a trivially simple interface for invoking functionality and passing arguments on the Pi (REST services)
 * can be used to easily integrate functionality on your pi with any browser or HTTP client
-* Supports PHP? (experimental!)
+* readily integrates with PHP or Python
 
 then OliWeb may be a good solution for you.
 
@@ -90,7 +92,9 @@ The 3rd step requires necessary permissions.  Depending on your user rights, you
 
 There are a handful of web pages, images, and scripts pre-installed in the "web" and "cgi-bin" folders.  These are provided for the purposes of illustration and testing only.  A number of the cgi scripts are tied to GPIO sensing/manipulation functions, some of which leverage Gordon's wiringPi utilities which can be found [here](https://projects.drogon.net/raspberry-pi/wiringpi/).  However, neither compilation nor execution of OliWeb have any direct dependency on wiringPi... this is purely optional and not included in the OliWeb distribution.
 
-An additional command-line utility is included which enables easy extraction of property values from a URL query string.  Use of this utility to extract parameter values from the string within a BASH script is illustrated in the "test.cgi" script included in cgi-bin.
+An additional command-line utility is included which enables easy extraction of property values from a URL query string.  Use of this utility to extract parameter values from the string within a BASH script is illustrated in the "test.cgi" script included in cgi-bin.  Python and PHP have their own way of doing this - examples are included for both.
+
+**NEW** - Included is the OliWeb location tracking app.  It's built in Bootstrap/jQuery/javascript/HTML5, and logs your location on the server when tracking is enabled.  You can then use the map charting page to display paths.  The tracker logs location with time code - new features are planned for this in the future.
 
 # Customizing Content
 
