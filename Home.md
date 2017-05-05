@@ -16,6 +16,8 @@ OliWeb has also been tested on Intel-based linux platforms (Ubuntu 12.10 / 64-bi
 
 **Update: Now works with BSD / OS-X as well after fixing some goofy socket code.**
 
+**Update: Confirmed to work with C.H.I.P. computer **
+
 ## What platforms are not supported?
 
 Android, iOs, Windows, EtchaSketch
@@ -59,7 +61,7 @@ then there are lots of great options out there for you like nginx, Apache, and L
 
 At present, it is recommended that you only invoke OliWeb from the directory in which the binary resides (future planned enhancements will be more flexible on this but today it will cause problems with finding configs, web source, cgi scripts, etc.).
 
-OliWeb is written in C++.  In order to make it, you will need to have g++ available.
+OliWeb is written in C++.  In order to make it, you will need to have g++ installed.
 
 By default, OliWeb listens on port 8077.  In order to access it from your browser or HTTP client, use the URL "http://[myPiIpAddress]:8077", where [myPiIpAddress] is your pi's IP address (e.g. "192.168.1.107").
 
