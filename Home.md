@@ -16,7 +16,7 @@ OliWeb has also been tested on Intel-based linux platforms (Ubuntu 12.10 / 64-bi
 
 **Update: Now works with BSD / OS-X as well after fixing some goofy socket code.**
 
-**Update: Confirmed to work with C.H.I.P. computer **
+**Update: Confirmed to work with C.H.I.P. computer.**
 
 ## What platforms are not supported?
 
